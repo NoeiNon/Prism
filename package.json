@@ -1,0 +1,25 @@
+{
+  "name": "lux-prism-guardian",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lux Prism Guardian Discord Bot & Message/Embed Builder Dashboard",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c magenta,cyan \"npm --workspace @lux-prism/server run dev\" \"npm --workspace @lux-prism/web run dev\"",
+    "build": "npm --workspace @lux-prism/shared run build && npm --workspace @lux-prism/server run build && npm --workspace @lux-prism/web run build",
+    "start": "npm --workspace @lux-prism/server run start",
+    "db:migrate": "npm --workspace @lux-prism/server run db:migrate",
+    "db:seed": "npm --workspace @lux-prism/server run db:seed",
+    "test": "vitest run",
+    "typecheck": "npm --workspace @lux-prism/shared run typecheck && npm --workspace @lux-prism/server run typecheck && npm --workspace @lux-prism/web run typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "pg-mem": "^3.0.14",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}
